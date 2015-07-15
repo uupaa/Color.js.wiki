@@ -13,8 +13,8 @@ Color.js が提供している API です。
         - [Color#g](#colorprototypeg)
     - [Color#B](#colorprototypeb)
         - [Color#b](#colorprototypeb)
-    - [Color#A](#colorprototypeb)
-        - [Color#a](#colorprototypeb)
+    - [Color#A](#colorprototypea)
+        - [Color#a](#colorprototypea)
 - Convert functions
     - [Color.RGBA_HSLA](#colorrgba_hsla) ⇔ [Color.HSLA_RGBA](#colorhsla_rgba)
     - [Color.RGBA_HSVA](#colorrgba_hsva) ⇔ [Color.HSVA_RGBA](#colorhsva_rgba)
