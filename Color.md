@@ -27,9 +27,9 @@ Color.js が提供している API です。
 
 ## new Color
 
-`var color = new Color(value:Color|String|NumberArray|Uint8Array|Uint8ClampedArray|UINT32 = 0x000000)` は新しい Color インスタンスを生成します。
+`new Color(value:Color|String|NumberArray|Uint8Array|Uint8ClampedArray|UINT32 = 0x000000)` は新しい Color インスタンスを生成します。
 
-value には色として有効な値を指定できます。値が無効な場合は、透明な黒(transparent)を指定されたとみなします。
+value には色を指定します。value を解釈ではない場合は、透明な黒(transparent)が指定されたものとして動作します。
 
 ```js
 var R = 255;
@@ -57,7 +57,7 @@ new Color(0xff0000);
 
 `Color#toString(hex:Boolean = false):String` は、色情報を `rgba(...)` 文字列か 16進数の色文字列 `#rrggbb` で返します。
 
-rgba の a の値は toFixed(2) した値になります。つまり小数点2桁目を四捨五入した値になります。
+透明度は toFixed(2) した値(小数点2桁目を四捨五入した値)になります。
 
 ```js
 var color = new Color("red");
@@ -69,7 +69,7 @@ color.toString(true) // -> "#ff0000"
 ## Color.prototype.RGBA
 
 `Color#RGBA:Uint8ClampedArray` は色情報をRGBAの配列で返します。  
-それぞれの値は 0〜255 になります。
+R, G, B, A は 0〜255 の数値です。
 
 ```js
 var color = new Color("red");
@@ -80,7 +80,7 @@ color.RGBA // -> [255, 0, 0, 255] [R, G, B, A]
 ## Color.prototype.HSLA
 
 `Color#HSLA:Float32Array` は、色情報をhslAの配列で返します。  
-それぞれの値は h が0〜359, s が 0〜1, l が 0〜1, A が 0〜255 になります。
+h は 0〜359, s は 0.0〜1.0, l は 0.0〜1.0, A は 0〜255 の数値です。
 
 ```js
 var color = new Color("red");
@@ -91,7 +91,7 @@ color.HSLA // -> [0, 1, 0.5, 255] [h, s, l, A]
 ## Color.prototype.HSVA
 
 `Color#HSVA:Float32Array` は、色情報をhsvAの配列で返します。  
-それぞれの値は h が0〜359, s が 0〜1, v が 0〜1, A が 0〜255 になります。
+h は 0〜359, s は 0.0〜1.0, v は 0.0〜1.0, A は 0〜255 の数値です。
 
 ```js
 var color = new Color("red");
@@ -102,7 +102,7 @@ color.HSVA // -> [0, 1, 1, 255] [h, s, v, A]
 ## Color.prototype.YUVA
 
 `Color#YUVA:Float32Array` は、色情報をyuvAの配列で返します。  
-それぞれの値は y が0〜1, cb が -0.5〜+0.5, cr が -0.5〜+0.5, A が 0〜255 になります。
+y は 0.0〜1.0, cb は -0.5〜+0.5, cr は -0.5〜+0.5, A は 0〜255 の数値です。
 
 ```js
 var color = new Color("red");
@@ -113,8 +113,7 @@ color.YUVA // -> [0.29899999499320984, -0.16873599588871002, 0.5, 255] [y, cb, c
 
 ## Color.prototype.R
 
-`Color#R:UINT8` は、赤を 0〜255 の値で返し、`Color#r:UINT8` は、0〜1 の値で返します。
-Color.js が提供している API です。
+`Color#R:UINT8` は、赤を 0〜255 の値で返し、`Color#r:UINT8` は 0.0〜1.0 の値で返します。
 
 ```js
 var color = new Color("red");
@@ -125,7 +124,7 @@ color.r // -> 1
 
 ## Color.prototype.G
 
-`Color#G:UINT8` は、緑を 0〜255 の値で返し、`Color#g:UINT8` は、0〜1 の値で返します。
+`Color#G:UINT8` は、緑を 0〜255 の値で返し、`Color#g:UINT8` は 0.0〜1.0 の値で返します。
 
 ```js
 var color = new Color("lime");
@@ -136,7 +135,7 @@ color.g // -> 1
 
 ## Color.prototype.B
 
-`Color#B:UINT8` は、青を 0〜255 の値で返し、`Color#b:UINT8` は、0〜1 の値で返します。
+`Color#B:UINT8` は、青を 0〜255 の値で返し、`Color#b:UINT8` は 0.0〜1.0 の値で返します。
 
 ```js
 var color = new Color("blue");
@@ -145,6 +144,16 @@ color.B // -> 255
 color.b // -> 1
 ```
 
+## Color.prototype.A
+
+`Color#A:UINT8` は、透明度を 0〜255 の値で返し、`Color#a:UINT8` は 0.0〜1.0 の値で返します。
+
+```js
+var color = new Color("blue");
+
+color.A // -> 255
+color.a // -> 1
+```
 
 ## Color.RGBA_HSLA
 ## Color.HSLA_RGBA
@@ -155,10 +164,10 @@ color.b // -> 1
 
 `Color.HSLA_RGBA(pixelData:NumberArray|Float32Array):Uint8ClampedArray` は逆変換です。
 
-- R,G,B,A は 0〜255 です
-- h は 0〜359 です
-- s は 0〜1 です
-- l は 0〜1 です
+- R, G, B, A は 0〜255 の数値です
+- h は 0〜359 の数値です
+- s は 0.0〜1.0 の数値です
+- l は 0.0〜1.0 の数値です
 
 ```js
 var pixelData = [255, 255, 255, 255,
@@ -185,10 +194,10 @@ Color.HSLA_RGBA( Color.RGBA_HSLA(pixelData) )
 
 `Color.HSVA_RGBA(pixelData:NumberArray|Float32Array):Uint8ClampedArray` は逆変換です。
 
-- R,G,B,A は 0〜255 です
-- h は 0〜359 です
-- s は 0〜1 です
-- v は 0〜1 です
+- R, G, B, A は 0〜255 の数値です
+- h は 0〜359 の数値です
+- s は 0.0〜1.0 の数値です
+- v は 0.0〜1.0 の数値です
 
 ```js
 var pixelData = [255, 255, 255, 255,
@@ -216,10 +225,10 @@ Color.HSVA_RGBA( Color.RGBA_HSVA(pixelData) )
 
 `Color.YUVA_RGBA(pixelData:NumberArray|Float32Array):Uint8ClampedArray` は逆変換です。
 
-- R,G,B,A は 0〜255 です
-- y は 0〜1 です
-- cb は -0.5〜+0.5 です
-- cr は -0.5〜+0.5 です
+- R, G, B, A は 0〜255 の数値です
+- y は 0.0〜1.0 の数値です
+- cb は -0.5〜+0.5 の数値です
+- cr は -0.5〜+0.5 の数値です
 
 ```js
 var pixelData = [255, 255, 255, 255,
@@ -243,7 +252,7 @@ Color.YUVA_RGBA( Color.RGBA_YUVA(pixelData) )
 
 `[<R, G, B, A>, ...]` の配列で指定された色情報の R, G, B 成分それぞれを反転させた新しい配列を返します
 
-反転後の配列は、R ^ 255, G ^ 255, B ^ 255 の結果になります。A の値はそのままです。
+反転後の値は、`[R ^ 255, G ^ 255, B ^ 255, A, ...]` の結果になります。A の値はそのまま格納されています。
 
 ```js
 var pixelData = [255, 255, 255, 255,
@@ -260,15 +269,14 @@ Color.reverse(pixelData)
 ## Color.effect
 
 `Color.effect(pixelData:NumberArray|Uint8Array|Uint8ClampedArray, hslA:NumberArray|Float32Array):Uint8ClampedArray` は
-
-`[<R, G, B, A>, ...]` の配列で指定された色情報の R, G, B, A 成分それぞれを hslA で指定された値で変化させた新しい配列を返します
+pixelData(`[<R, G, B, A>, ...]`) を hslA の値で可変した新しい配列を返します。
 
 hslA には以下の値を指定できます
 
-- h は -359〜+359 です
-- s は -1〜+1 です
-- l は -1〜+1 です
-- A は -255〜+255 です
+- h は -359 〜 +359 の数値です
+- s は -1.0 〜 +1.0 の数値です
+- l は -1.0 〜 +1.0 の数値です
+- A は -255 〜 +255 の数値です
 
 
 ```js
@@ -286,9 +294,7 @@ Color.effect(pixelData, hslA)
 
 ## Color.sepia
 
-`Color.sepia(pixelData:NumberArray|Uint8Array|Uint8ClampedArray, cb:Number = -0.0911, cr:Number = 0.056):Uint8ClampedArray` は
-
-`[<R, G, B, A>, ...]` の配列で指定された色情報の R, G, B, A 成分それぞれをセピアカラーに変化させた新しい配列を返します
+`Color.sepia(pixelData:NumberArray|Uint8Array|Uint8ClampedArray, cb:Number = -0.0911, cr:Number = 0.056):Uint8ClampedArray` は pixelData(`[<R, G, B, A>, ...]`) をセピアカラーに変化させた新しい配列を返します。
 
 ```js
 var pixelData = [255, 255, 255, 255,
@@ -305,8 +311,7 @@ Color.sepia(pixelData)
 ## Color.gray
 
 `Color.gray(pixelData:NumberArray|Uint8Array|Uint8ClampedArray):Uint8ClampedArray` は
-
-`[<R, G, B, A>, ...]` の配列で指定された色情報の R, G, B, A 成分それぞれをモノトーンカラーに変化させた新しい配列を返します
+pixelData(`[<R, G, B, A>, ...]`) をモノトーンカラーに変化させた新しい配列を返します。
 
 ```js
 var pixelData = [255, 255, 255, 255,
