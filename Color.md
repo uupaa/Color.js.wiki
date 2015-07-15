@@ -1,6 +1,6 @@
 Color.js が提供している API です。
 
-- Method
+- Color methods
     - [new Color](#new-color)
     - [Color#toString](#colorprototypetostring)
     - [Color#RGBA](#colorprototypergba)
@@ -15,11 +15,11 @@ Color.js が提供している API です。
         - [Color#b](#colorprototypeb)
     - [Color#A](#colorprototypeb)
         - [Color#a](#colorprototypeb)
-- Convert
+- Convert functions
     - [Color.RGBA_HSLA](#colorrgba_hsla) ⇔ [Color.HSLA_RGBA](#colorhsla_rgba)
     - [Color.RGBA_HSVA](#colorrgba_hsva) ⇔ [Color.HSVA_RGBA](#colorhsva_rgba)
     - [Color.RGBA_YUVA](#colorrgba_yuva) ⇔ [Color.YUVA_RGBA](#coloryuva_rgba)
-- Effect
+- Effect functions
     - [Color.reverse](#colorreverse)
     - [Color.effect](#coloreffect)
     - [Color.sepia](#colorsepia)
