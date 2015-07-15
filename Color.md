@@ -55,9 +55,11 @@ new Color(0xff0000);
 
 ## Color.prototype.toString
 
-`Color#toString(hex:Boolean = false):String` は、色情報を `rgba(...)` 文字列か 16進数の色文字列 `#rrggbb` で返します。
+`Color#toString(hex:Boolean = false):String` は色情報を文字列で返します。
 
-透明度は toFixed(2) した値(小数点2桁目を四捨五入した値)になります。
+hex が false なら `rgba(r, g, b, a)` を返し、hex が true なら `#rrggbb` を返します
+
+透明度(a)は toFixed(2) した値(小数点2桁目を四捨五入した値)になります。
 
 ```js
 var color = new Color("red");
