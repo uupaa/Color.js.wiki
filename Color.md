@@ -57,9 +57,8 @@ new Color(0xff0000);
 
 `Color#toString(hex:Boolean = false):String` は色情報を文字列で返します。
 
-hex が false なら `rgba(r, g, b, a)` を返し、hex が true なら `#rrggbb` を返します
-
-透明度(a)は toFixed(2) した値(小数点2桁目を四捨五入した値)になります。
+hex が false なら `rgba(R, G, B, a)` を返し、hex が true なら `#ffffff` を返します。  
+R, G, B は 0〜255 の数値で、a は toFixed(2) した値(小数点2桁目を四捨五入した値)になります。
 
 ```js
 var color = new Color("red");
