@@ -55,16 +55,25 @@ new Color(0xff0000);
 
 ## Color.prototype.toString
 
-`Color#toString(hex:Boolean = false):String` は色情報を文字列で返します。
+`Color#toString(format:String = "rgba"):String` は色情報を文字列で返します。
 
-hex が false なら `rgba(R, G, B, a)` を返し、hex が true なら `#ffffff` を返します。  
-R, G, B は 0〜255 の数値で、a は toFixed(2) した値(小数点2桁目を四捨五入した値)になります。
+| format   | result            | example |
+|----------|-------------------|---------|
+| "rgba"   | "rgba(R,G,B,a)"   | "rgba(255,0,0,0.5)" |
+| "hsla"   | "hsla(H,S,L,a)"   | "hsla(0,100%,100%,0.5)" |
+| "hsva"   | "hsva(H,S,V,a)"   | "hsva(0,100%,100%,0.5)" |
+| "#rrggbb" | "#rrggbb"        | "#ff0000" |
+
+- R, G, B は 0〜255 の整数で、a は toFixed(2) した小数値(小数点2桁目を四捨五入した値)になります
+- H は 0〜359 の整数です
+- S, L, V は 0〜100 の整数に % が付いた値です 
+- rr, gg, bb は 00〜ff の16進数値です
 
 ```js
 var color = new Color("red");
 
-color.toString()     // -> "rgba(255,0,0,1.0)";
-color.toString(true) // -> "#ff0000"
+color.toString()          // -> "rgba(255,0,0,1.0)";
+color.toString("#rrggbb") // -> "#ff0000"
 ```
 
 ## Color.prototype.RGBA
