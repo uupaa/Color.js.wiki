@@ -30,9 +30,9 @@ color.b      // -> 0.2901960784313726
 color.a      // -> 0.2
 
 // 色成分をRGBAの文字列やハッシュカラーで取り出します
-color + ""            // -> "rgba(96,32,74,0.20)"
-color.toString()      // -> "rgba(96,32,74,0.20)"
-color.toString(true); // -> "#60204a"
+color + ""                 // -> "rgba(96,32,74,0.20)"
+color.toString()           // -> "rgba(96,32,74,0.20)"
+color.toString("#rrggbb"); // -> "#60204a"
 ```
 
 連続したピクセルデータを変換するための静的関数があります。
