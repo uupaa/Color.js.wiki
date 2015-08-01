@@ -1,3 +1,10 @@
+## Namespace
+
+Color オブジェクトは、WebModule 名前空間以下に配置(`GLOBAL.WebModule.Color`)されています。  
+[GLOBAL 名前空間](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom)に直接配置(`GLOBAL.Color`)するには、Color.js を読み込む前に [`WebModule.publish = true;`](https://github.com/uupaa/WebModule/wiki/WebModule.js) を実行してください。
+
+## API
+
 Color.js が提供している API です。
 
 - Color methods
@@ -333,4 +340,3 @@ Color.gray(pixelData)
          0,   0,   0, 255,
          0,   0,   0,   0]
 ```
-
