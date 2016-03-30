@@ -1,4 +1,4 @@
 [Spec](./Home)
 
 - [API Spec](./Color)
-<-- - [Color Map](./ColorMap)  ->
+<-- - [Color Map](./ColorMap)  -->
