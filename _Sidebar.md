@@ -1,4 +1,4 @@
-[Home](./Home)
+[Spec](./Home)
 
-- [API](./Color)
+- [API Spec](./Color)
 - [Color Map](./ColorMap)
